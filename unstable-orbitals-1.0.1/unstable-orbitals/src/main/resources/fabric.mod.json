@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "unstable_orbitals",
+  "version": "${version}",
+  "name": "Unstable Orbitals",
+  "description": "Server-side orbital strike cannons for vanilla clients: special fishing rods handed out with /osc give. Inspired by the cannons of Unstable SMP.",
+  "authors": [
+    "Unstable Orbitals contributors"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.unstableorbitals.core.UnstableOrbitals"
+    ]
+  },
+  "mixins": [
+    "unstable_orbitals.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

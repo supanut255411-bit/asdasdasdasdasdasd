@@ -1,0 +1,48 @@
+#!/bin/sh
+#
+# Minimal Gradle wrapper launcher (POSIX sh).
+# It needs gradle/wrapper/gradle-wrapper.jar. If that jar is missing, generate it once with:
+#     gradle wrapper --gradle-version 9.2.1
+# (see README.md, "Build locally"). GitHub Actions does not need the jar, see .github/workflows/build.yml.
+
+app_path=$0
+while [ -h "$app_path" ]; do
+    ls=$( ls -ld -- "$app_path" )
+    link=${ls#*' -> '}
+    case $link in
+      /*) app_path=$link ;;
+      *) app_path=${app_path%"${app_path##*/}"}$link ;;
+    esac
+done
+APP_HOME=$( cd -P "${app_path%"${app_path##*/}"}." > /dev/null && pwd -P ) || exit
+
+if [ -n "$JAVA_HOME" ]; then
+    if [ -x "$JAVA_HOME/jre/sh/java" ]; then
+        JAVACMD=$JAVA_HOME/jre/sh/java
+    else
+        JAVACMD=$JAVA_HOME/bin/java
+    fi
+    if [ ! -x "$JAVACMD" ]; then
+        echo "ERROR: JAVA_HOME is set to an invalid directory: $JAVA_HOME" >&2
+        exit 1
+    fi
+else
+    JAVACMD=java
+    if ! command -v java >/dev/null 2>&1; then
+        echo "ERROR: JAVA_HOME is not set and no 'java' command could be found (Java 21 is required)." >&2
+        exit 1
+    fi
+fi
+
+WRAPPER_JAR=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "ERROR: $WRAPPER_JAR is missing." >&2
+    echo "Run 'gradle wrapper --gradle-version 9.2.1' once (with a locally installed Gradle) to create it," >&2
+    echo "or just run 'gradle build' with a locally installed Gradle 9.2.1+." >&2
+    exit 1
+fi
+
+exec "$JAVACMD" ${DEFAULT_JVM_OPTS:-"-Xmx64m" "-Xms64m"} ${JAVA_OPTS:-} ${GRADLE_OPTS:-} \
+    "-Dorg.gradle.appname=gradlew" \
+    -classpath "$WRAPPER_JAR" \
+    org.gradle.wrapper.GradleWrapperMain "$@"
